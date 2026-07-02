@@ -1,0 +1,133 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-ink-950 text-cream-100 font-sans antialiased;
+  background-image: radial-gradient(
+      1200px 600px at 50% -200px,
+      rgba(169, 198, 155, 0.09),
+      transparent 60%
+    ),
+    radial-gradient(900px 500px at 85% 20%, rgba(76, 102, 68, 0.10), transparent 65%);
+  background-repeat: no-repeat;
+}
+
+::selection {
+  background: rgba(169, 198, 155, 0.35);
+  color: #f2f0e8;
+}
+
+/* ---------- scroll reveal ---------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  transition:
+    opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .animate-rise,
+  .animate-drift,
+  .animate-pulseDot {
+    animation: none !important;
+  }
+}
+
+/* ---------- section chrome ---------- */
+.eyebrow {
+  @apply font-mono text-[11px] tracking-[0.22em] uppercase text-sage-400;
+}
+
+.hairline {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(169, 198, 155, 0.35),
+    transparent
+  );
+  height: 1px;
+}
+
+.card-surface {
+  @apply rounded-2xl border border-ink-600/70 bg-ink-850/80 shadow-card;
+  backdrop-filter: blur(6px);
+}
+
+.card-glow {
+  position: relative;
+  transition: border-color 0.35s ease, box-shadow 0.35s ease, transform 0.35s ease;
+}
+.card-glow:hover {
+  border-color: rgba(169, 198, 155, 0.45);
+  box-shadow:
+    0 0 0 1px rgba(169, 198, 155, 0.2),
+    0 0 46px -10px rgba(169, 198, 155, 0.3),
+    0 24px 60px -24px rgba(0, 0, 0, 0.7);
+  transform: translateY(-3px);
+}
+
+.gradient-text {
+  background: linear-gradient(105deg, #f2f0e8 20%, #c0d6b4 55%, #8faf80 85%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ---------- buttons ---------- */
+.btn-primary {
+  @apply inline-flex items-center justify-center gap-2 rounded-full bg-sage-400 px-7 py-3.5 text-sm font-semibold text-ink-950 transition;
+  box-shadow: 0 0 30px -6px rgba(169, 198, 155, 0.55);
+}
+.btn-primary:hover {
+  @apply bg-sage-300;
+  box-shadow: 0 0 44px -4px rgba(169, 198, 155, 0.7);
+}
+.btn-primary:focus-visible,
+.btn-ghost:focus-visible {
+  outline: 2px solid #a9c69b;
+  outline-offset: 3px;
+}
+.btn-ghost {
+  @apply inline-flex items-center justify-center gap-2 rounded-full border border-ink-600 px-7 py-3.5 text-sm font-semibold text-cream-100 transition hover:border-sage-500/60 hover:bg-ink-800;
+}
+
+/* ---------- forms ---------- */
+.field-label {
+  @apply mb-2 block text-[13px] font-medium text-cream-300;
+}
+.field-input {
+  @apply w-full rounded-xl border border-ink-600 bg-ink-900 px-4 py-3 text-sm text-cream-100 placeholder:text-cream-600 transition;
+}
+.field-input:focus {
+  @apply outline-none border-sage-500/70;
+  box-shadow: 0 0 0 3px rgba(169, 198, 155, 0.14);
+}
+select.field-input {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%239AA093' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+}
